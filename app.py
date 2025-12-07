@@ -5,6 +5,9 @@ from db import add_expense, get_expenses, delete_expense
 from datetime import date
 from dotenv import load_dotenv
 from ai_module import generate_insights
+from db import init_db
+init_db()
+
 
 # Load environment variables
 load_dotenv()

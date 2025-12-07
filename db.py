@@ -1,10 +1,14 @@
 import sqlite3
 import os
 
-DB_PATH = os.path.join("data", "finance.db")
+DB_DIR = "data"
+DB_PATH = os.path.join(DB_DIR, "finance.db")
 
 def init_db():
-    os.makedirs("data", exist_ok=True)
+    # Create DB folder
+    if not os.path.exists(DB_DIR):
+        os.makedirs(DB_DIR, exist_ok=True)
+
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute("""
@@ -18,7 +22,6 @@ def init_db():
     """)
     conn.commit()
     conn.close()
-    print(f"Database created at: {DB_PATH}")
 
 def add_expense(date, category, amount, note):
     conn = sqlite3.connect(DB_PATH)
@@ -31,6 +34,7 @@ def add_expense(date, category, amount, note):
     conn.close()
 
 def get_expenses():
+    init_db()  # ensure db exists
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM expenses ORDER BY date DESC")
